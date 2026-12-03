@@ -1,0 +1,7 @@
+prompt,deserves,sent_as,answered_by,ms,cost,classifier_cost,tokens_out,right_size
+capital,small,model-router,ollama_chat/qwen2.5:1.5b,1872,3.06e-05,4.965e-05,5,False
+unit,small,model-router,ollama_chat/qwen2.5:1.5b,1557,5.720000000000001e-05,4.95e-05,14,False
+dns,big,model-router,ollama_chat/qwen2.5:1.5b,5482,0.00028280000000000004,5.145e-05,88,True
+sql-index,big,model-router,ollama_chat/qwen2.5:1.5b,19230,0.0004976000000000001,5.039999999999999e-05,160,True
+payments,big,model-router,ollama_chat/qwen2.5:1.5b,15606,0.0005032,5.3099999999999996e-05,160,True
+migration,big,model-router,ollama_chat/qwen2.5:1.5b,8336,0.0005048,5.31e-05,160,True

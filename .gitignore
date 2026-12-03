@@ -1,0 +1,9 @@
+*.tfstate
+*.tfstate.*
+.bench_key
+.env.local
+.pgport
+.port
+.terraform/
+/benchmark-*.csv
+terraform.tfvars

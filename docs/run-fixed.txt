@@ -1,0 +1,8 @@
+capital    deserves small answered by big                      5869 ms  cost 3.06e-05  classifier -
+unit       deserves small answered by big                      1198 ms  cost 5.720000000000001e-05  classifier -
+dns        deserves big   answered by big                      7273 ms  cost 0.0003038  classifier -
+sql-index  deserves big   answered by big                     14689 ms  cost 0.0004976000000000001  classifier -
+payments   deserves big   answered by big                     19265 ms  cost 0.0005032  classifier -
+migration  deserves big   answered by big                     12819 ms  cost 0.0005048  classifier -
+
+fixed: 4/6 right-sized, median 10046.0 ms, $0.001897 by response-cost header -> docs/bench-fixed.csv

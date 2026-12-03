@@ -1,0 +1,45 @@
+# LiteLLM gateway config for my local build. Two priced model aliases and two routers that choose between them.
+# Inference is local (Ollama) and free. The prices are made up but realistic, so spend tracking and budgets have
+# something real to count.
+model_list:
+  - model_name: small                     # fast and cheap: one-liners, lookups, short answers
+    litellm_params:
+      model: ollama_chat/qwen2.5:0.5b
+      api_base: os.environ/OLLAMA_API_BASE
+      max_tokens: 160                     # CPU-only box: keep answers short so requests finish
+      input_cost_per_token: 0.00000015    # $0.15 per million in
+      output_cost_per_token: 0.0000006    # $0.60 per million out
+  - model_name: big                       # slower and pricier: design questions and multi-step reasoning
+    litellm_params:
+      model: ollama_chat/qwen2.5:1.5b
+      api_base: os.environ/OLLAMA_API_BASE
+      max_tokens: 160
+      input_cost_per_token: 0.0000004     # $0.40 per million in
+      output_cost_per_token: 0.000003     # $3.00 per million out
+
+  # Router 1: LiteLLM's rule-based complexity scorer. It costs nothing and makes no extra model call.
+  - model_name: rules-router
+    litellm_params:
+      model: auto_router/complexity_router
+      complexity_router_default_model: big          # if scoring fails, play safe with the stronger model
+      complexity_router_config:
+        classifier_type: heuristic
+        tiers: {SIMPLE: small, MEDIUM: big, COMPLEX: big, REASONING: big}
+        return_raw_model_name: true
+
+  # Router 2: a model reads the prompt and picks the tier. That classifier call is billed too, which is the real
+  # cost of smarter routing.
+  - model_name: model-router
+    litellm_params:
+      model: auto_router/complexity_router
+      complexity_router_default_model: big
+      complexity_router_config:
+        classifier_type: llm
+        classifier_llm_config: {model: small, timeout_ms: 30000}
+        classifier_fallback: default_model
+        tiers: {SIMPLE: small, MEDIUM: big, COMPLEX: big, REASONING: big}
+        return_raw_model_name: true
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+  database_url: os.environ/DATABASE_URL

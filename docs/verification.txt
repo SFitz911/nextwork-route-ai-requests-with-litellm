@@ -1,0 +1,5 @@
+$ /workspace/nextwork-portfolio/.venv/bin/python -m py_compile benchmark.py compare.py secret_mission.py && /workspace/nextwork-portfolio/.venv/bin/python -c "import yaml;c=yaml.safe_load(open('config.yaml'));n={m['model_name'] for m in c['model_list']};assert n=={'small','big','rules-router','model-router'},n" && bash -n up.sh && for m in fixed rules model; do test $(wc -l < docs/bench-$m.csv) -eq 7; done && grep -q budget_exceeded docs/secret-mission.txt && grep -q llm_classifier docs/comparison.md && echo LITELLM OK
+
+LITELLM OK
+
+[exit code 0]

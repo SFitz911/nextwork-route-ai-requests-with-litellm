@@ -1,0 +1,8 @@
+capital    deserves small answered by ollama_chat/qwen2.5:0.5b   3019 ms  cost 8.25e-06  classifier -
+unit       deserves small answered by ollama_chat/qwen2.5:0.5b    578 ms  cost 1.4099999999999999e-05  classifier -
+dns        deserves big   answered by ollama_chat/qwen2.5:0.5b   2161 ms  cost 4.365e-05  classifier -
+sql-index  deserves big   answered by ollama_chat/qwen2.5:1.5b  10240 ms  cost 0.0004976000000000001  classifier -
+payments   deserves big   answered by ollama_chat/qwen2.5:0.5b   4046 ms  cost 0.0001047  classifier -
+migration  deserves big   answered by ollama_chat/qwen2.5:1.5b   8742 ms  cost 0.0005048  classifier -
+
+rules: 4/6 right-sized, median 3532.5 ms, $0.001173 by response-cost header -> docs/bench-rules.csv

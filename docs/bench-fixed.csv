@@ -1,0 +1,7 @@
+prompt,deserves,sent_as,answered_by,ms,cost,classifier_cost,tokens_out,right_size
+capital,small,big,big,5869,3.06e-05,,5,False
+unit,small,big,big,1198,5.720000000000001e-05,,14,False
+dns,big,big,big,7273,0.0003038,,95,True
+sql-index,big,big,big,14689,0.0004976000000000001,,160,True
+payments,big,big,big,19265,0.0005032,,160,True
+migration,big,big,big,12819,0.0005048,,160,True
